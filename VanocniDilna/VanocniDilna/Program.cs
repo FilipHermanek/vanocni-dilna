@@ -13,11 +13,13 @@ class Program
     static string AddGift()
     {
         string wish;
+        int count = 0;
         do
         {
             Console.WriteLine("What do you wish for?");
             wish = Console.ReadLine();
             wishes.Add(wish);
+            count++;
         } while (!wish.IsWhiteSpace());
 
         return "Merry Christmas!";
@@ -25,9 +27,11 @@ class Program
 
     static void WishList()
     {
+        int i = 0;
         foreach (string wish in wishes)
         {
-            Console.WriteLine($"");
+            i++;
+            Console.WriteLine($"{i}. {wish}");
         }
     }
 }
