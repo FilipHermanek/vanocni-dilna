@@ -24,6 +24,7 @@ class Program
         } while (!wish.IsWhiteSpace());
         
          Console.WriteLine("Merry Christmas! \n" + WishList());
+         WishAmount();
     }
 
     static string WishList()
@@ -34,7 +35,13 @@ class Program
             i++;
             Console.WriteLine($"{i}. {wish}"); 
         }
-        
         return "";
+    }
+
+    static void WishAmount()
+    {
+        Console.WriteLine(wishes.Count);
+        Console.WriteLine("Press Key to end.");
+        Console.ReadKey();
     }
 }
