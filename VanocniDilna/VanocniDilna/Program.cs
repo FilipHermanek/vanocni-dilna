@@ -13,13 +13,14 @@ class Program
     static void AddGift()
     {
         string wish;
-        int count = 0;
         do
         {
             Console.WriteLine("What do you wish for?");
             wish = Console.ReadLine();
-            wishes.Add(wish);
-            count++;
+            if (wish.IsWhiteSpace() != true)
+            {
+                wishes.Add(wish);
+            }
         } while (!wish.IsWhiteSpace());
         
          Console.WriteLine("Merry Christmas! \n" + WishList());
