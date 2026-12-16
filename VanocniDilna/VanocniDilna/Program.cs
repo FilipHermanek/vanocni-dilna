@@ -6,8 +6,8 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
-        Console.WriteLine(AddGift());
-        
+        AddGift();
+
     }
     static List<string> wishes = new List<string>();
     static void AddGift()
@@ -31,7 +31,9 @@ class Program
         foreach (string wish in wishes)
         {
             i++;
-            return $"{i}. {wish}";
+            Console.WriteLine($"{i}. {wish}"); 
         }
+        
+        return "";
     }
 }
