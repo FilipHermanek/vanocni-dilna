@@ -6,13 +6,13 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
-        AddGift();
+        Console.WriteLine(AddGift());
+        
     }
-
-    static void AddGift()
+    static List<string> wishes = new List<string>();
+    static string AddGift()
     {
         string wish;
-        List<string> wishes = new List<string>();
         do
         {
             Console.WriteLine("What do you wish for?");
@@ -20,7 +20,14 @@ class Program
             wishes.Add(wish);
         } while (!wish.IsWhiteSpace());
 
-        Console.WriteLine("Merry Christmas.");
+        return "Merry Christmas!";
     }
-    
+
+    static void WishList()
+    {
+        foreach (string wish in wishes)
+        {
+            Console.WriteLine($"");
+        }
+    }
 }
