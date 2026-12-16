@@ -10,7 +10,7 @@ class Program
         
     }
     static List<string> wishes = new List<string>();
-    static string AddGift()
+    static void AddGift()
     {
         string wish;
         int count = 0;
@@ -21,17 +21,17 @@ class Program
             wishes.Add(wish);
             count++;
         } while (!wish.IsWhiteSpace());
-
-        return "Merry Christmas!";
+        
+         Console.WriteLine("Merry Christmas! \n" + WishList());
     }
 
-    static void WishList()
+    static string WishList()
     {
         int i = 0;
         foreach (string wish in wishes)
         {
             i++;
-            Console.WriteLine($"{i}. {wish}");
+            return $"{i}. {wish}";
         }
     }
 }
