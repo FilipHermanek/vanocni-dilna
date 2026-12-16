@@ -6,15 +6,21 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
-        
+        AddGift();
     }
 
-    static string AddGift()
+    static void AddGift()
     {
-        Console.WriteLine("What do you wish for?");
-        string wish = Console.ReadLine();
-        
-        
-    }
+        string wish;
+        List<string> wishes = new List<string>();
+        do
+        {
+            Console.WriteLine("What do you wish for?");
+            wish = Console.ReadLine();
+            wishes.Add(wish);
+        } while (!wish.IsWhiteSpace());
 
+        Console.WriteLine("Merry Christmas.");
+    }
+    
 }
